@@ -86,15 +86,12 @@ sudo systemctl disable check_ram
 
 | # | Kiểm tra | Lệnh | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Cú pháp file unit | `systemd-analyze verify /etc/systemd/system/check_ram.service` | Không báo lỗi |
-| 2 | Dịch vụ đang chạy | `systemctl is-active check_ram` | `active` |
-| 3 | Bật khi boot | `systemctl is-enabled check_ram` | `enabled` |
-| 4 | Có log định kỳ | `journalctl -u check_ram -n 20` | Mỗi dòng log có dạng `tên-máy check_ram.sh[PID]: ...`, gồm các mục CPU, RAM (`Mem`, `Swap`), Disk (`/dev/sda2 ... /`), lặp lại mỗi 10 giây |
-| 5 | Theo dõi realtime | `journalctl -u check_ram -f` | Cứ 10 giây xuất hiện thêm một khối mới |
-| 6 | Tự phục hồi | `sudo kill -9 $(systemctl show -p MainPID --value check_ram)` rồi `systemctl status check_ram` | PID mới, log có `Scheduled restart job` |
-| 7 | Dừng dịch vụ | `sudo systemctl stop check_ram` rồi `journalctl -u check_ram -n 5` | `is-active` = `inactive`. Log hiện `Stopping check_ram.service`, `Deactivated successfully.`, `Stopped check_ram.service` và dòng `Consumed ... CPU time` (tổng CPU và RAM đã dùng), sau đó không còn log mới |
-| 8 | Thấy tải CPU tăng | `timeout 20 sh -c 'while :; do :; done' &` rồi `journalctl -u check_ram -f` | Dòng `%Cpu(s)` có `us` tăng rõ rệt trong khối log kế tiếp |
-| 9 | Sống sau reboot | `sudo reboot`, đăng nhập lại, `systemctl is-active check_ram` | `active` |
+| 1 | Dịch vụ đang chạy | `systemctl is-active check_ram` | `active` |
+| 2 | Bật khi boot | `systemctl is-enabled check_ram` | `enabled` |
+| 3 | Có log định kỳ | `journalctl -u check_ram -n 20` | Mỗi dòng log có dạng `tên-máy check_ram.sh[PID]: ...`, gồm các mục CPU, RAM (`Mem`, `Swap`), Disk (`/dev/sda2 ... /`), lặp lại mỗi 10 giây |
+| 4 | Theo dõi realtime | `journalctl -u check_ram -f` | Cứ 10 giây xuất hiện thêm một khối mới |
+| 5 | Tự phục hồi | `sudo kill -9 $(systemctl show -p MainPID --value check_ram)` rồi `systemctl status check_ram` | PID mới, log có `Scheduled restart job` |
+| 6 | Dừng dịch vụ | `sudo systemctl stop check_ram` rồi `journalctl -u check_ram -n 5` | `is-active` = `inactive`. Log hiện `Stopping check_ram.service`, `Deactivated successfully.`, `Stopped check_ram.service` và dòng `Consumed ... CPU time` (tổng CPU và RAM đã dùng), sau đó không còn log mới |
 
 Dòng cần thấy trong `status` là `Active: active (running)`.
 
