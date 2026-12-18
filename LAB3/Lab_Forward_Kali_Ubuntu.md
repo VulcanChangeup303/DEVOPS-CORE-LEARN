@@ -83,7 +83,7 @@ Kali không có gói mysql, thử với mariadb-server.
 sudo iptables -L FORWARD -n -v 
 ```
 
-![Kiểm tra rule ](iptables_forward.png.png)
+![Kiểm tra rule ](iptables_forward.png)
 
 *Bảng kiểm tra*
 
