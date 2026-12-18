@@ -37,7 +37,7 @@ sudo apt install iptables-persistent -y
 sudo netfilter-persistent save
 # NAT: dải host-only đi ra card NAT
 sudo iptables -t nat -A POSTROUTING -s 192.168.244.0/24 -o ens37 -j MASQUERADE
-# Cho phép đi qua (chèn lên đầu để đứng trên rule của Docker)
+# Cho phép đi qua (chèn lên đầu để đứng trên rule )
 sudo iptables -I FORWARD 1 -i ens33 -o ens37 -j ACCEPT
 sudo iptables -I FORWARD 2 -i ens37 -o ens33 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 # Lưu
@@ -80,10 +80,12 @@ Kali không có gói mysql, thử với mariadb-server.
 ## Kiểm tra rule đã có chưa
 
 ```bash
-sudo iptables -L FORWARD -n -v --line-numbers
-sudo iptables -t nat -L POSTROUTING -n -v --line-numbers
-sudo iptables -C FORWARD -i ens33 -o ens37 -j ACCEPT && echo CO || echo KHONG
+sudo iptables -L FORWARD -n -v 
 ```
+
+![Kiểm tra rule ](iptables_forward.png.png)
+
+*Bảng kiểm tra*
 
 # 5. Lỗi đã gặp và cách fix
 
