@@ -14,11 +14,6 @@ Cài nginx và mariadb trên Kali (chỉ có card host-only) thông qua Ubuntu l
 
 # 2. Về mô hình
 
-```text
-Kali (eth0) --host-only-- Ubuntu ens33 | Ubuntu ens37 --NAT-- Internet
-192.168.244.128          192.168.244.129   192.168.211.133 (gw 192.168.211.2)
-```
-
 | **Máy** | **Card** | **IP**                 | **Vai trò**                    |
 |---------|----------|------------------------|--------------------------------|
 | Ubuntu  | ens33    | 192.168.244.129        | Host-only, là gateway của Kali |
